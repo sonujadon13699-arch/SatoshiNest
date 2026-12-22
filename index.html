@@ -155,5 +155,44 @@ function activateBoost() {
   alert("2X Demo Boost activated for 60 seconds!");
 }
 </script>
-</body>
+<div id="mining-timer" style="text-align:center;padding:15px;color:white;">
+  <h3>⛏️ Mining Time Remaining</h3>
+  <h1 id="timer">24:00:00</h1>
+  <div style="background:#333;border-radius:20px;height:12px;overflow:hidden;">
+    <div id="mining-progress" style="background:#00e676;width:0%;height:12px;"></div>
+  </div>
+  <p id="mining-status">Mining Active</p>
+</div>
+
+<script>
+(function () {
+  const KEY = "satoshinest_mining_end";
+  let end = Number(localStorage.getItem(KEY));
+
+  if (!end || !Number.isFinite(end)) {
+    end = Date.now() + 24 * 60 * 60 * 1000;
+    localStorage.setItem(KEY, String(end));
+  }
+
+  function updateTimer() {
+    const remaining = Math.max(0, end - Date.now());
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("timer").textContent =
+      [hours, minutes, seconds].map(n => String(n).padStart(2, "0")).join(":");
+
+    document.getElementById("mining-progress").style.width =
+      ((1 - remaining / 86400000) * 100) + "%";
+
+    if (remaining === 0) {
+      document.getElementById("mining-status").textContent = "Mining Complete!";
+    }
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+})();
+</script></body>
 
