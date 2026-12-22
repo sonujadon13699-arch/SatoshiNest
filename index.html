@@ -169,7 +169,12 @@ function updateTimer(){
  const status = document.getElementById("mining-status");
  const start = document.getElementById("startBtn");
  let remaining = mining ? Math.max(0, mining.end - Date.now()) : 0;
-
+if(localStorage.getItem("satoshinest_completed") === "yes" &&
+   localStorage.getItem("satoshinest_claimed") !== "yes"){
+ document.getElementById("claimBtn").style.display = "inline-block";
+ status.textContent = "Mining Complete!";
+ timer.textContent = "00:00:00";
+}
  if(mining && remaining === 0){
   mining = null;
   saveMining();
@@ -201,7 +206,10 @@ function updateBalance(){
  localStorage.setItem(BAL, String(coins));
 }
 function claimReward(){
- if(mining) {
+  if(localStorage.getItem("satoshinest_completed") !== "yes"){
+  alert("Mining complete hone ke baad claim karein!");
+  return;
+  }
   alert("Mining complete hone ke baad claim karein!");
   return;
  }
