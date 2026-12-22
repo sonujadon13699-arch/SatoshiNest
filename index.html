@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,6 +47,8 @@ button{cursor:pointer}
 #startBtn{background:#00c978;color:#092b20}
 #stopBtn{background:#e45b5b;color:white}
 #boostBtn{background:#ffb52e;color:#17283b;margin-top:12px}
+#claimBtn{display:none;background:#00d68f;color:#102b40;border:0;border-radius:12px;padding:13px 22px;font-weight:bold;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -91,18 +92,17 @@ button{cursor:pointer}
 <div id="mining-progress"></div>
 </div>
 <p id="mining-status">Mining Not Started</p>
+
 <div class="actions">
 <button id="startBtn" onclick="startMining()">▶ START MINING</button>
 <button id="stopBtn" onclick="stopMining()">■ STOP</button>
 </div>
+
 <button id="boostBtn" onclick="activateBoost()">⚡ 2X BOOST</button>
-<button id="claimBtn" onclick="claimReward()"
-style="display:none;background:#00d68f;color:#102b40;
-border:0;border-radius:12px;padding:13px 22px;
-font-weight:bold;margin-top:12px;">
-🎁 CLAIM REWARD
-</button>
- <p id="boost-status">Boost: Inactive</p>
+<br>
+<button id="claimBtn" onclick="claimReward()">🎁 CLAIM REWARD</button>
+<p id="boost-status">Boost: Inactive</p>
+<p style="font-size:11px;color:#a9c3d6">Demo coins only. No real Bitcoin payout.</p>
 </div>
 
 <section class="cards" id="cards">
@@ -128,10 +128,19 @@ font-weight:bold;margin-top:12px;">
 const DAY = 24 * 60 * 60 * 1000;
 const KEY = "satoshinest_mining_state";
 const BAL = "satoshinest_demo_balance";
+const COMPLETED = "satoshinest_completed";
+const CLAIMED = "satoshinest_claimed";
 
 let count = 6;
 let coins = Number(localStorage.getItem(BAL)) || 0;
-let mining = JSON.parse(localStorage.getItem(KEY) || "null");
+let mining = null;
+
+try {
+ mining = JSON.parse(localStorage.getItem(KEY) || "null");
+} catch(e) {
+ mining = null;
+}
+
 let boostMultiplier = 1;
 let boostTime = 0;
 
@@ -143,78 +152,93 @@ function saveMining(){
  localStorage.setItem(KEY, JSON.stringify(mining));
 }
 
+function updateBalance(){
+ document.getElementById("balance").textContent = coins.toFixed(8);
+ localStorage.setItem(BAL, String(coins));
+}
+
 function startMining(){
  if(mining && mining.end > Date.now()){
   alert("Mining is already active!");
   return;
  }
- localStorage.setItem("satoshinest_claimed","no");
-localStorage.setItem("satoshinest_completed","no");
+
+ if(localStorage.getItem(COMPLETED) === "yes" &&
+    localStorage.getItem(CLAIMED) !== "yes"){
+  alert("Please claim your completed demo reward first!");
+  return;
+ }
+
+ localStorage.setItem(COMPLETED,"no");
+ localStorage.setItem(CLAIMED,"no");
+
  mining = {end: Date.now() + DAY};
  saveMining();
  updateTimer();
- alert("24 Hour Mining Started!");
+ alert("24 Hour Demo Mining Started!");
 }
 
 function stopMining(){
  if(!mining) return;
+
  mining = null;
  saveMining();
+ localStorage.setItem(COMPLETED,"no");
  updateTimer();
- alert("Mining stopped!");
+ alert("Mining stopped. No completion reward was earned.");
 }
 
 function updateTimer(){
  const timer = document.getElementById("timer");
  const status = document.getElementById("mining-status");
  const start = document.getElementById("startBtn");
- let remaining = mining ? Math.max(0, mining.end - Date.now()) : 0;
-if(localStorage.getItem("satoshinest_completed") === "yes" &&
-   localStorage.getItem("satoshinest_claimed") !== "yes"){
- document.getElementById("claimBtn").style.display = "inline-block";
- status.textContent = "Mining Complete!";
- timer.textContent = "00:00:00";
-}
- if(mining && remaining === 0){
+ const claim = document.getElementById("claimBtn");
+
+ if(mining && mining.end <= Date.now()){
   mining = null;
   saveMining();
-  localStorage.setItem("satoshinest_completed","yes");
-  status.textContent = "Mining Complete!";
-  if(localStorage.getItem("satoshinest_claimed") !== "yes"){
- document.getElementById("claimBtn").style.display="inline-block";
-  }
-  timer.textContent = "00:00:00";
- } else if(mining){
-  let h = Math.floor(remaining / 3600000);
-  let m = Math.floor((remaining % 3600000) / 60000);
-  let s = Math.floor((remaining % 60000) / 1000);
+  localStorage.setItem(COMPLETED,"yes");
+ }
+
+ const completed = localStorage.getItem(COMPLETED) === "yes";
+ const claimed = localStorage.getItem(CLAIMED) === "yes";
+
+ if(mining){
+  const remaining = Math.max(0, mining.end - Date.now());
+  const h = Math.floor(remaining / 3600000);
+  const m = Math.floor((remaining % 3600000) / 60000);
+  const s = Math.floor((remaining % 60000) / 1000);
+
   timer.textContent = [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
   status.textContent = "⛏️ Mining Active";
+  document.getElementById("mining-progress").style.width =
+   Math.min(100, Math.max(0, (1 - remaining / DAY) * 100)) + "%";
+ } else if(completed && !claimed){
+  timer.textContent = "00:00:00";
+  status.textContent = "Mining Complete! Claim your demo reward.";
+  document.getElementById("mining-progress").style.width = "100%";
+ } else if(claimed){
+  timer.textContent = "00:00:00";
+  status.textContent = "Reward Claimed! Start a new cycle.";
+  document.getElementById("mining-progress").style.width = "100%";
  } else {
   timer.textContent = "24:00:00";
-  if(status.textContent !== "Mining Complete!") status.textContent = "Mining Not Started";
+  status.textContent = "Mining Not Started";
+  document.getElementById("mining-progress").style.width = "0%";
  }
 
- let progress = mining ? (1 - remaining / DAY) * 100 : 0;
- document.getElementById("mining-progress").style.width = progress + "%";
- start.disabled = !!mining;
- start.style.opacity = mining ? ".5" : "1";
+ claim.style.display = completed && !claimed ? "inline-block" : "none";
+ start.disabled = !!mining || (completed && !claimed);
+ start.style.opacity = start.disabled ? ".5" : "1";
 }
 
-function updateBalance(){
- document.getElementById("balance").textContent = coins.toFixed(8);
- localStorage.setItem(BAL, String(coins));
-}
 function claimReward(){
-  if(localStorage.getItem("satoshinest_completed") !== "yes"){
-  alert("Mining complete hone ke baad claim karein!");
-  return;
-  }
+ if(localStorage.getItem(COMPLETED) !== "yes"){
   alert("Mining complete hone ke baad claim karein!");
   return;
  }
 
- if(localStorage.getItem("satoshinest_claimed") === "yes"){
+ if(localStorage.getItem(CLAIMED) === "yes"){
   alert("Reward already claimed!");
   return;
  }
@@ -223,24 +247,27 @@ function claimReward(){
  coins += reward;
  updateBalance();
 
- localStorage.setItem("satoshinest_claimed","yes");
+ localStorage.setItem(CLAIMED,"yes");
+ updateTimer();
 
- document.getElementById("claimBtn").style.display="none";
- document.getElementById("mining-status").textContent="Reward Claimed!";
-
- alert("Congratulations! Reward added: "+reward);
+ alert("Demo Reward added: " + reward);
 }
+
 function activateBoost(){
  if(boostTime > 0){
   alert("Boost already active!");
   return;
  }
+
  boostMultiplier = 2;
  boostTime = 60;
  document.getElementById("boost-status").textContent = "⚡ 2X Boost Active: 60s";
+
  const interval = setInterval(()=>{
   boostTime--;
-  document.getElementById("boost-status").textContent = "⚡ 2X Boost Active: " + boostTime + "s";
+  document.getElementById("boost-status").textContent =
+   "⚡ 2X Boost Active: " + boostTime + "s";
+
   if(boostTime <= 0){
    boostMultiplier = 1;
    clearInterval(interval);
@@ -254,6 +281,7 @@ function recruit(){
   alert("Demo limit reached!");
   return;
  }
+
  count++;
  const card = document.createElement("div");
  card.className = "farmer";
@@ -268,6 +296,7 @@ updateTimer();
 
 setInterval(()=>{
  updateTimer();
+
  if(mining && mining.end > Date.now()){
   coins += count * 0.00000001 * boostMultiplier;
   updateBalance();
