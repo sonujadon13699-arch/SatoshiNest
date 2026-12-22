@@ -119,7 +119,7 @@ let miningActive = true;
 
 setInterval(function() {
   if (miningActive) {
-    demoCoins += count * 0.00000001;
+    demoCoins += count * 0.00000001 * boostMultiplier;
 
     document.getElementById("balance").innerText =
       demoCoins.toFixed(8);
