@@ -125,6 +125,31 @@ setInterval(function() {
       demoCoins.toFixed(8);
   }
 }, 1000);
+
+let boostMultiplier = 1;
+let boostTime = 0;
+
+function activateBoost() {
+  if (boostTime > 0) {
+    alert("Boost already active!");
+    return;
+  }
+
+  boostMultiplier = 2;
+  boostTime = 60;
+
+  let timer = setInterval(function() {
+    boostTime--;
+
+    if (boostTime <= 0) {
+      boostMultiplier = 1;
+      clearInterval(timer);
+      alert("Boost finished!");
+    }
+  }, 1000);
+
+  alert("2X Demo Boost activated for 60 seconds!");
+}
 </script>
 </body>
 
