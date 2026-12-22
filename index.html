@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SatoshiNest</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#102b40;color:white;font-family:Arial,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;background:#183b54;overflow:hidden;padding-bottom:100px}
+.top{padding:12px;background:#19334b;display:flex;align-items:center;gap:10px}
+.avatar{font-size:35px;background:#d6eafa;border-radius:50%;padding:8px}
+.balance{flex:1;background:#10283d;border:4px solid #41617b;border-radius:30px;padding:13px 8px;color:#ff9d28;font-weight:bold;font-size:clamp(15px,4vw,22px);white-space:nowrap;text-align:center}
+.stats{display:flex;justify-content:center;gap:15px;padding:8px}
+.pill{background:#10283d;border-radius:20px;padding:8px 20px;color:#ff7392;font-weight:bold}
+.world{position:relative;height:440px;background:linear-gradient(#b75b79 0%,#e45a79 32%,#83d34c 62%,#37a947 100%);overflow:hidden}
+.event{position:absolute;top:20px;left:12%;width:76%;background:#c42b60;border:4px solid #ef8c54;border-radius:24px;text-align:center;padding:12px;font-size:25px;font-weight:bold}
+.event small{display:block;font-size:13px}
+.crystal{position:absolute;top:135px;left:50%;transform:translateX(-50%);font-size:155px;filter:drop-shadow(0 12px 3px #a66b18)}
+.miners{position:absolute;top:220px;width:100%;display:flex;justify-content:space-around;font-size:37px}
+.miners span:nth-child(even){transform:translateY(-55px)}
+.side{position:absolute;top:15px;display:grid;gap:12px;z-index:2}
+.left{left:7px}.right{right:7px}
+.side button{width:62px;height:65px;border:2px solid #67859d;border-radius:15px;background:#294760;color:white;font-size:25px}
+.side small{display:block;font-size:10px;font-weight:bold}
+.total{background:#102d49;margin:0;padding:20px;text-align:center;color:#ff9d32;font-size:24px;font-weight:bold}
+.cards{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.farmer{background:#d8edf6;border:3px solid #a5c6d8;border-radius:17px;color:#24445c;text-align:center;position:relative;padding:8px 3px 5px;min-height:165px}
+.farmer strong{font-size:12px}
+.person{font-size:65px;display:block;margin:4px}
+.power{background:#294760;color:#ffad37;border-radius:0 0 12px 12px;padding:7px 0;font-size:13px;font-weight:bold}
+.level{position:absolute;right:4px;top:5px;background:#9aaeb9;border-radius:50%;padding:4px;font-size:11px}
+.timer{font-size:10px;color:#304c60}
+.recruit{background:#506c87;color:white;border:0;border-radius:16px;font-size:35px;min-height:165px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#142c42;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 7px calc(10px + env(safe-area-inset-bottom))}
+.bottom button{background:#edf6ff;border:0;border-radius:18px;padding:8px 2px;color:#203a53;font-weight:bold;font-size:11px}
+.bottom span{display:block;font-size:29px}
+.bottom .withdraw{background:#ff8b32;color:#8a1600;font-size:12px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="avatar">👨🏻</div>
+  <div class="balance">₿ <span id="balance">0.00000000</span></div>
+ </header>
 
+ <div class="stats">
+  <div class="pill">❤️ 55</div>
+  <div class="pill" style="color:#00c9ff">💎 0</div>
+ </div>
+
+ <section class="world">
+  <div class="side left">
+   <button onclick="notice('Settings')">⚙️<small>Setting</small></button>
+   <button onclick="notice('FAQs')">📋<small>FAQs</small></button>
+   <button onclick="notice('Alerts')">📢<small>Alerts</small></button>
+   <button onclick="notice('Rate Us')">⭐<small>Rate Us</small></button>
+  </div>
+  <div class="side right">
+   <button onclick="notice('Daily Bonus')">📅<small>Daily</small></button>
+   <button onclick="notice('Free Rewards')">👦<small>Free</small></button>
+   <button onclick="notice('Starter Pack')">🎁<small>Starter</small></button>
+   <button onclick="notice('Value Power')">💎<small>Value Power</small></button>
+  </div>
+
+  <div class="event">🌲 SATOSHI NEST 🌲<small>MINING ADVENTURE</small></div>
+  <div class="crystal">💎</div>
+  <div class="miners">
+   <span>👨🏻‍🌾</span><span>👨🏼‍🌾</span><span>👨🏻‍🌾</span>
+   <span>👨🏽‍🌾</span><span>👨🏻‍🌾</span>
+  </div>
+ </section>
+
+ <div class="total">🔶 Total: <span id="power">0</span> Gh/s</div>
+
+ <section class="cards" id="cards">
+  <button class="recruit" onclick="recruit()">＋<br><small>Recruit</small></button>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+ </section>
+
+ <nav class="bottom">
+  <button onclick="notice('Shop')"><span>🏪</span>SHOP</button>
+  <button onclick="recruit()"><span>👥</span>RECRUIT</button>
+  <button class="withdraw" onclick="notice('Withdrawal will be configured later')"><span>👛</span>WITHDRAW</button>
+  <button onclick="notice('Tasks')"><span>📋</span>TASK</button>
+  <button onclick="notice('VIP')"><span>👑</span>VIP 0</button>
+ </nav>
+</div>
+
+<script>
+let count=6;
+function notice(name){
+ alert(name+' section will be configured in the next development step.');
+}
+function recruit(){
+ if(count>=15){
+  alert('Demo limit reached!');
+  return;
+ }
+ count++;
+ const card=document.createElement('div');
+ card.className='farmer';
+ card.innerHTML='<strong>Farmer</strong><span class="level">1</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Demo Miner</div><div class="power">🔶 50 Gh/s</div>';
+ document.getElementById('cards').appendChild(card);
+ document.getElementById('power').innerText=count*50;
+}
+document.getElementById('power').innerText=count*50;
+</script>
+</body>
+</html>
