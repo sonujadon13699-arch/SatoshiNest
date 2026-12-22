@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,189 +11,227 @@ body{margin:0;background:#102b40;color:white;font-family:Arial,sans-serif}
 .app{max-width:520px;margin:auto;min-height:100vh;background:#183b54;overflow:hidden;padding-bottom:100px}
 .top{padding:12px;background:#19334b;display:flex;align-items:center;gap:10px}
 .avatar{font-size:35px;background:#d6eafa;border-radius:50%;padding:8px}
-.balance{flex:1;background:#10283d;border:4px solid #41617b;border-radius:30px;padding:13px 8px;color:#ff9d28;font-weight:bold;font-size:clamp(15px,4vw,22px);white-space:nowrap;text-align:center}
+.balance{flex:1;background:#10283d;border:4px solid #41617b;border-radius:30px;padding:13px 8px;color:#ff9d28;font-weight:bold;font-size:20px;text-align:center}
 .stats{display:flex;justify-content:center;gap:15px;padding:8px}
 .pill{background:#10283d;border-radius:20px;padding:8px 20px;color:#ff7392;font-weight:bold}
-.world{position:relative;height:440px;background:linear-gradient(#b75b79 0%,#e45a79 32%,#83d34c 62%,#37a947 100%);overflow:hidden}
+.world{position:relative;height:440px;background:linear-gradient(#b75b79,#e45a79 32%,#83d34c 62%,#37a947);overflow:hidden}
 .event{position:absolute;top:20px;left:12%;width:76%;background:#c42b60;border:4px solid #ef8c54;border-radius:24px;text-align:center;padding:12px;font-size:25px;font-weight:bold}
 .event small{display:block;font-size:13px}
-.crystal{position:absolute;top:135px;left:50%;transform:translateX(-50%);font-size:155px;filter:drop-shadow(0 12px 3px #a66b18)}
+.crystal{position:absolute;top:135px;left:50%;transform:translateX(-50%);font-size:155px}
 .miners{position:absolute;top:220px;width:100%;display:flex;justify-content:space-around;font-size:37px}
 .miners span:nth-child(even){transform:translateY(-55px)}
 .side{position:absolute;top:15px;display:grid;gap:12px;z-index:2}
 .left{left:7px}.right{right:7px}
 .side button{width:62px;height:65px;border:2px solid #67859d;border-radius:15px;background:#294760;color:white;font-size:25px}
-.side small{display:block;font-size:10px;font-weight:bold}
-.total{background:#102d49;margin:0;padding:20px;text-align:center;color:#ff9d32;font-size:24px;font-weight:bold}
+.side small{display:block;font-size:10px}
+.total{background:#102d49;padding:20px;text-align:center;color:#ff9d32;font-size:24px;font-weight:bold}
 .cards{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.farmer{background:#d8edf6;border:3px solid #a5c6d8;border-radius:17px;color:#24445c;text-align:center;position:relative;padding:8px 3px 5px;min-height:165px}
+.farmer{background:#d8edf6;border:3px solid #a5c6d8;border-radius:17px;color:#24445c;text-align:center;padding:8px 3px 5px;min-height:165px}
 .farmer strong{font-size:12px}
 .person{font-size:65px;display:block;margin:4px}
-.power{background:#294760;color:#ffad37;border-radius:0 0 12px 12px;padding:7px 0;font-size:13px;font-weight:bold}
-.level{position:absolute;right:4px;top:5px;background:#9aaeb9;border-radius:50%;padding:4px;font-size:11px}
+.power{background:#294760;color:#ffad37;padding:7px 0;font-size:13px;font-weight:bold}
+.level{font-size:11px}
 .timer{font-size:10px;color:#304c60}
 .recruit{background:#506c87;color:white;border:0;border-radius:16px;font-size:35px;min-height:165px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#142c42;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 7px calc(10px + env(safe-area-inset-bottom))}
+button{cursor:pointer}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#142c42;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 7px}
 .bottom button{background:#edf6ff;border:0;border-radius:18px;padding:8px 2px;color:#203a53;font-weight:bold;font-size:11px}
 .bottom span{display:block;font-size:29px}
-.bottom .withdraw{background:#ff8b32;color:#8a1600;font-size:12px}
-button{cursor:pointer}
+.withdraw{background:#ff8b32!important;color:#8a1600!important}
+.mining-box{background:#10283d;margin:12px;padding:16px;border-radius:18px;text-align:center}
+.mining-box h2{color:#ffad37}
+#timer{font-size:32px;margin:12px}
+.progress-bg{height:12px;background:#334c60;border-radius:20px;overflow:hidden}
+#mining-progress{height:100%;width:0%;background:#00e676;transition:width .5s}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:15px}
+.actions button{border:0;border-radius:12px;padding:12px 20px;font-weight:bold}
+#startBtn{background:#00c978;color:#092b20}
+#stopBtn{background:#e45b5b;color:white}
+#boostBtn{background:#ffb52e;color:#17283b;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="top">
-  <div class="avatar">👨🏻</div>
-  <div class="balance">₿ <span id="balance">0.00000000</span></div>
- </header>
+<header class="top">
+<div class="avatar">👨🏻</div>
+<div class="balance">₿ <span id="balance">0.00000000</span></div>
+</header>
 
- <div class="stats">
-  <div class="pill">❤️ 55</div>
-  <div class="pill" style="color:#00c9ff">💎 0</div>
- </div>
+<div class="stats">
+<div class="pill">❤️ 55</div>
+<div class="pill" style="color:#00c9ff">💎 0</div>
+</div>
 
- <section class="world">
-  <div class="side left">
-   <button onclick="notice('Settings')">⚙️<small>Setting</small></button>
-   <button onclick="notice('FAQs')">📋<small>FAQs</small></button>
-   <button onclick="notice('Alerts')">📢<small>Alerts</small></button>
-   <button onclick="notice('Rate Us')">⭐<small>Rate Us</small></button>
-  </div>
-  <div class="side right">
-   <button onclick="notice('Daily Bonus')">📅<small>Daily</small></button>
-   <button onclick="notice('Free Rewards')">👦<small>Free</small></button>
-   <button onclick="notice('Starter Pack')">🎁<small>Starter</small></button>
-   <button onclick="notice('Value Power')">💎<small>Value Power</small></button>
-  </div>
+<section class="world">
+<div class="side left">
+<button onclick="notice('Settings')">⚙️<small>Setting</small></button>
+<button onclick="notice('FAQs')">📋<small>FAQs</small></button>
+<button onclick="notice('Alerts')">📢<small>Alerts</small></button>
+<button onclick="notice('Rate Us')">⭐<small>Rate Us</small></button>
+</div>
+<div class="side right">
+<button onclick="notice('Daily Bonus')">📅<small>Daily</small></button>
+<button onclick="notice('Free Rewards')">👦<small>Free</small></button>
+<button onclick="notice('Starter Pack')">🎁<small>Starter</small></button>
+<button onclick="notice('Value Power')">💎<small>Value Power</small></button>
+</div>
+<div class="event">🌲 SATOSHI NEST 🌲<small>MINING ADVENTURE</small></div>
+<div class="crystal">💎</div>
+<div class="miners">
+<span>👨🏻‍🌾</span><span>👨🏼‍🌾</span><span>👨🏻‍🌾</span><span>👨🏽‍🌾</span><span>👨🏻‍🌾</span>
+</div>
+</section>
 
-  <div class="event">🌲 SATOSHI NEST 🌲<small>MINING ADVENTURE</small></div>
-  <div class="crystal">💎</div>
-  <div class="miners">
-   <span>👨🏻‍🌾</span><span>👨🏼‍🌾</span><span>👨🏻‍🌾</span>
-   <span>👨🏽‍🌾</span><span>👨🏻‍🌾</span>
-  </div>
- </section>
+<div class="total">🔶 Total: <span id="power">300</span> Gh/s</div>
 
- <div class="total">🔶 Total: <span id="power">0</span> Gh/s</div>
+<div class="mining-box">
+<h2>⛏️ SATOSHINEST MINING</h2>
+<div id="timer">24:00:00</div>
+<div class="progress-bg">
+<div id="mining-progress"></div>
+</div>
+<p id="mining-status">Mining Not Started</p>
+<div class="actions">
+<button id="startBtn" onclick="startMining()">▶ START MINING</button>
+<button id="stopBtn" onclick="stopMining()">■ STOP</button>
+</div>
+<button id="boostBtn" onclick="activateBoost()">⚡ 2X BOOST</button>
+<p id="boost-status">Boost: Inactive</p>
+</div>
 
- <section class="cards" id="cards">
-  <button class="recruit" onclick="recruit()">＋<br><small>Recruit</small></button>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-  <div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
- </section>
+<section class="cards" id="cards">
+<button class="recruit" onclick="recruit()">＋<br><small>Recruit</small></button>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+</section>
 
- <nav class="bottom">
- 
-<button onclick="activateBoost()" style="position:fixed;right:12px;bottom:115px;background:#ffb52e;color:#17283b;border:0;border-radius:15px;padding:13px;font-weight:bold;z-index:10">
-⚡ 2X BOOST
-</button>
-  <button onclick="notice('Shop')"><span>🏪</span>SHOP</button>
-  <button onclick="recruit()"><span>👥</span>RECRUIT</button>
-  <button class="withdraw" onclick="notice('Withdrawal will be configured later')"><span>👛</span>WITHDRAW</button>
-  <button onclick="notice('Tasks')"><span>📋</span>TASK</button>
-  <button onclick="notice('VIP')"><span>👑</span>VIP 0</button>
- </nav>
+<nav class="bottom">
+<button onclick="notice('Shop')"><span>🏪</span>SHOP</button>
+<button onclick="recruit()"><span>👥</span>RECRUIT</button>
+<button class="withdraw" onclick="notice('Withdrawal will be configured later')"><span>👛</span>WITHDRAW</button>
+<button onclick="notice('Tasks')"><span>📋</span>TASK</button>
+<button onclick="notice('VIP')"><span>👑</span>VIP 0</button>
+</nav>
 </div>
 
 <script>
-let count=6;
-function notice(name){
- alert(name+' section will be configured in the next development step.');
-}
-function recruit(){
- if(count>=15){
-  alert('Demo limit reached!');
-  return;
- }
- count++;
- const card=document.createElement('div');
- card.className='farmer';
- card.innerHTML='<strong>Farmer</strong><span class="level">1</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Demo Miner</div><div class="power">🔶 50 Gh/s</div>';
- document.getElementById('cards').appendChild(card);
- document.getElementById('power').innerText=count*50;
-}
-document.getElementById('power').innerText=count*50;
+const DAY = 24 * 60 * 60 * 1000;
+const KEY = "satoshinest_mining_state";
+const BAL = "satoshinest_demo_balance";
 
-// SATOSHINEST DEMO MINING SYSTEM
-let demoCoins = 0;
-let miningActive = true;
-
-setInterval(function() {
-  if (miningActive) {
-    demoCoins += count * 0.00000001 * boostMultiplier;
-
-    document.getElementById("balance").innerText =
-      demoCoins.toFixed(8);
-  }
-}, 1000);
-
+let count = 6;
+let coins = Number(localStorage.getItem(BAL)) || 0;
+let mining = JSON.parse(localStorage.getItem(KEY) || "null");
 let boostMultiplier = 1;
 let boostTime = 0;
 
-function activateBoost() {
-  if (boostTime > 0) {
-    alert("Boost already active!");
-    return;
-  }
-
-  boostMultiplier = 2;
-  boostTime = 60;
-
-  let timer = setInterval(function() {
-    boostTime--;
-
-    if (boostTime <= 0) {
-      boostMultiplier = 1;
-      clearInterval(timer);
-      alert("Boost finished!");
-    }
-  }, 1000);
-
-  alert("2X Demo Boost activated for 60 seconds!");
+function notice(name){
+ alert(name + " section will be configured later.");
 }
+
+function saveMining(){
+ localStorage.setItem(KEY, JSON.stringify(mining));
+}
+
+function startMining(){
+ if(mining && mining.end > Date.now()){
+  alert("Mining is already active!");
+  return;
+ }
+ mining = {end: Date.now() + DAY};
+ saveMining();
+ updateTimer();
+ alert("24 Hour Mining Started!");
+}
+
+function stopMining(){
+ if(!mining) return;
+ mining = null;
+ saveMining();
+ updateTimer();
+ alert("Mining stopped!");
+}
+
+function updateTimer(){
+ const timer = document.getElementById("timer");
+ const status = document.getElementById("mining-status");
+ const start = document.getElementById("startBtn");
+ let remaining = mining ? Math.max(0, mining.end - Date.now()) : 0;
+
+ if(mining && remaining === 0){
+  mining = null;
+  saveMining();
+  status.textContent = "Mining Complete!";
+  timer.textContent = "00:00:00";
+ } else if(mining){
+  let h = Math.floor(remaining / 3600000);
+  let m = Math.floor((remaining % 3600000) / 60000);
+  let s = Math.floor((remaining % 60000) / 1000);
+  timer.textContent = [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+  status.textContent = "⛏️ Mining Active";
+ } else {
+  timer.textContent = "24:00:00";
+  if(status.textContent !== "Mining Complete!") status.textContent = "Mining Not Started";
+ }
+
+ let progress = mining ? (1 - remaining / DAY) * 100 : 0;
+ document.getElementById("mining-progress").style.width = progress + "%";
+ start.disabled = !!mining;
+ start.style.opacity = mining ? ".5" : "1";
+}
+
+function updateBalance(){
+ document.getElementById("balance").textContent = coins.toFixed(8);
+ localStorage.setItem(BAL, String(coins));
+}
+
+function activateBoost(){
+ if(boostTime > 0){
+  alert("Boost already active!");
+  return;
+ }
+ boostMultiplier = 2;
+ boostTime = 60;
+ document.getElementById("boost-status").textContent = "⚡ 2X Boost Active: 60s";
+ const interval = setInterval(()=>{
+  boostTime--;
+  document.getElementById("boost-status").textContent = "⚡ 2X Boost Active: " + boostTime + "s";
+  if(boostTime <= 0){
+   boostMultiplier = 1;
+   clearInterval(interval);
+   document.getElementById("boost-status").textContent = "Boost: Inactive";
+  }
+ },1000);
+}
+
+function recruit(){
+ if(count >= 15){
+  alert("Demo limit reached!");
+  return;
+ }
+ count++;
+ const card = document.createElement("div");
+ card.className = "farmer";
+ card.innerHTML = '<strong>Farmer</strong><span class="level">1</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Demo Miner</div><div class="power">🔶 50 Gh/s</div>';
+ document.getElementById("cards").appendChild(card);
+ document.getElementById("power").textContent = count * 50;
+}
+
+document.getElementById("power").textContent = count * 50;
+updateBalance();
+updateTimer();
+
+setInterval(()=>{
+ updateTimer();
+ if(mining && mining.end > Date.now()){
+  coins += count * 0.00000001 * boostMultiplier;
+  updateBalance();
+ }
+},1000);
 </script>
-<div id="mining-timer" style="text-align:center;padding:15px;color:white;">
-  <h3>⛏️ Mining Time Remaining</h3>
-  <h1 id="timer">24:00:00</h1>
-  <div style="background:#333;border-radius:20px;height:12px;overflow:hidden;">
-    <div id="mining-progress" style="background:#00e676;width:0%;height:12px;"></div>
-  </div>
-  <p id="mining-status">Mining Active</p>
-</div>
-
-<script>
-(function () {
-  const KEY = "satoshinest_mining_end";
-  let end = Number(localStorage.getItem(KEY));
-
-  if (!end || !Number.isFinite(end)) {
-    end = Date.now() + 24 * 60 * 60 * 1000;
-    localStorage.setItem(KEY, String(end));
-  }
-
-  function updateTimer() {
-    const remaining = Math.max(0, end - Date.now());
-    const hours = Math.floor(remaining / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    document.getElementById("timer").textContent =
-      [hours, minutes, seconds].map(n => String(n).padStart(2, "0")).join(":");
-
-    document.getElementById("mining-progress").style.width =
-      ((1 - remaining / 86400000) * 100) + "%";
-
-    if (remaining === 0) {
-      document.getElementById("mining-status").textContent = "Mining Complete!";
-    }
-  }
-
-  updateTimer();
-  setInterval(updateTimer, 1000);
-})();
-</script></body>
-
+</body>
+</html>
