@@ -112,6 +112,19 @@ function recruit(){
  document.getElementById('power').innerText=count*50;
 }
 document.getElementById('power').innerText=count*50;
+
+// SATOSHINEST DEMO MINING SYSTEM
+let demoCoins = 0;
+let miningActive = true;
+
+setInterval(function() {
+  if (miningActive) {
+    demoCoins += 0.00000001;
+
+    document.getElementById("balance").innerText =
+      demoCoins.toFixed(8);
+  }
+}, 1000);
 </script>
 </body>
 
