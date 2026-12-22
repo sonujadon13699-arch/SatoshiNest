@@ -96,7 +96,13 @@ button{cursor:pointer}
 <button id="stopBtn" onclick="stopMining()">■ STOP</button>
 </div>
 <button id="boostBtn" onclick="activateBoost()">⚡ 2X BOOST</button>
-<p id="boost-status">Boost: Inactive</p>
+<button id="claimBtn" onclick="claimReward()"
+style="display:none;background:#00d68f;color:#102b40;
+border:0;border-radius:12px;padding:13px 22px;
+font-weight:bold;margin-top:12px;">
+🎁 CLAIM REWARD
+</button>
+ <p id="boost-status">Boost: Inactive</p>
 </div>
 
 <section class="cards" id="cards">
@@ -142,6 +148,8 @@ function startMining(){
   alert("Mining is already active!");
   return;
  }
+ localStorage.setItem("satoshinest_claimed","no");
+localStorage.setItem("satoshinest_completed","no");
  mining = {end: Date.now() + DAY};
  saveMining();
  updateTimer();
@@ -165,7 +173,11 @@ function updateTimer(){
  if(mining && remaining === 0){
   mining = null;
   saveMining();
+  localStorage.setItem("satoshinest_completed","yes");
   status.textContent = "Mining Complete!";
+  if(localStorage.getItem("satoshinest_claimed") !== "yes"){
+ document.getElementById("claimBtn").style.display="inline-block";
+  }
   timer.textContent = "00:00:00";
  } else if(mining){
   let h = Math.floor(remaining / 3600000);
@@ -188,7 +200,28 @@ function updateBalance(){
  document.getElementById("balance").textContent = coins.toFixed(8);
  localStorage.setItem(BAL, String(coins));
 }
+function claimReward(){
+ if(mining) {
+  alert("Mining complete hone ke baad claim karein!");
+  return;
+ }
 
+ if(localStorage.getItem("satoshinest_claimed") === "yes"){
+  alert("Reward already claimed!");
+  return;
+ }
+
+ const reward = 0.00024000;
+ coins += reward;
+ updateBalance();
+
+ localStorage.setItem("satoshinest_claimed","yes");
+
+ document.getElementById("claimBtn").style.display="none";
+ document.getElementById("mining-status").textContent="Reward Claimed!";
+
+ alert("Congratulations! Reward added: "+reward);
+}
 function activateBoost(){
  if(boostTime > 0){
   alert("Boost already active!");
