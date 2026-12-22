@@ -1,307 +1,457 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101629">
 <title>SatoshiNest</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#102b40;color:white;font-family:Arial,sans-serif}
-.app{max-width:520px;margin:auto;min-height:100vh;background:#183b54;overflow:hidden;padding-bottom:100px}
-.top{padding:12px;background:#19334b;display:flex;align-items:center;gap:10px}
-.avatar{font-size:35px;background:#d6eafa;border-radius:50%;padding:8px}
-.balance{flex:1;background:#10283d;border:4px solid #41617b;border-radius:30px;padding:13px 8px;color:#ff9d28;font-weight:bold;font-size:20px;text-align:center}
-.stats{display:flex;justify-content:center;gap:15px;padding:8px}
-.pill{background:#10283d;border-radius:20px;padding:8px 20px;color:#ff7392;font-weight:bold}
-.world{position:relative;height:440px;background:linear-gradient(#b75b79,#e45a79 32%,#83d34c 62%,#37a947);overflow:hidden}
-.event{position:absolute;top:20px;left:12%;width:76%;background:#c42b60;border:4px solid #ef8c54;border-radius:24px;text-align:center;padding:12px;font-size:25px;font-weight:bold}
-.event small{display:block;font-size:13px}
-.crystal{position:absolute;top:135px;left:50%;transform:translateX(-50%);font-size:155px}
-.miners{position:absolute;top:220px;width:100%;display:flex;justify-content:space-around;font-size:37px}
-.miners span:nth-child(even){transform:translateY(-55px)}
-.side{position:absolute;top:15px;display:grid;gap:12px;z-index:2}
-.left{left:7px}.right{right:7px}
-.side button{width:62px;height:65px;border:2px solid #67859d;border-radius:15px;background:#294760;color:white;font-size:25px}
-.side small{display:block;font-size:10px}
-.total{background:#102d49;padding:20px;text-align:center;color:#ff9d32;font-size:24px;font-weight:bold}
-.cards{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.farmer{background:#d8edf6;border:3px solid #a5c6d8;border-radius:17px;color:#24445c;text-align:center;padding:8px 3px 5px;min-height:165px}
-.farmer strong{font-size:12px}
-.person{font-size:65px;display:block;margin:4px}
-.power{background:#294760;color:#ffad37;padding:7px 0;font-size:13px;font-weight:bold}
-.level{font-size:11px}
-.timer{font-size:10px;color:#304c60}
-.recruit{background:#506c87;color:white;border:0;border-radius:16px;font-size:35px;min-height:165px}
-button{cursor:pointer}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#142c42;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 7px}
-.bottom button{background:#edf6ff;border:0;border-radius:18px;padding:8px 2px;color:#203a53;font-weight:bold;font-size:11px}
-.bottom span{display:block;font-size:29px}
-.withdraw{background:#ff8b32!important;color:#8a1600!important}
-.mining-box{background:#10283d;margin:12px;padding:16px;border-radius:18px;text-align:center}
-.mining-box h2{color:#ffad37}
-#timer{font-size:32px;margin:12px}
-.progress-bg{height:12px;background:#334c60;border-radius:20px;overflow:hidden}
-#mining-progress{height:100%;width:0%;background:#00e676;transition:width .5s}
-.actions{display:flex;justify-content:center;gap:10px;margin-top:15px}
-.actions button{border:0;border-radius:12px;padding:12px 20px;font-weight:bold}
-#startBtn{background:#00c978;color:#092b20}
-#stopBtn{background:#e45b5b;color:white}
-#boostBtn{background:#ffb52e;color:#17283b;margin-top:12px}
-#claimBtn{display:none;background:#00d68f;color:#102b40;border:0;border-radius:12px;padding:13px 22px;font-weight:bold;margin-top:12px}
-button:disabled{opacity:.5;cursor:not-allowed}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#151e35;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293653}
+.logo{font-size:22px;font-weight:bold;color:#ffc857}
+small{color:#9baac6}
+main{max-width:850px;margin:auto;padding:16px;padding-bottom:100px}
+.card{background:#151e35;border:1px solid #293653;border-radius:16px;padding:18px;margin-bottom:15px}
+.balance{text-align:center;background:linear-gradient(140deg,#243c65,#18233d)}
+.balance h1{font-size:30px;color:#ffc857;margin:12px 0}
+h2{font-size:18px;margin:0 0 14px}
+h3{margin:5px 0 10px}
+button{border:0;border-radius:10px;padding:13px 17px;background:#ffc857;color:#171717;font-weight:bold;font-size:14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#293b5d;color:white}
+.danger{background:#b64c55;color:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#202d49;border-radius:12px;padding:14px}
+.stat b{display:block;color:#ffc857;font-size:17px;margin-top:8px}
+.timer{text-align:center;font-size:32px;color:#ffc857;font-weight:bold;margin:18px 0}
+.progress{height:10px;background:#293653;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:#ffc857;transition:.3s}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151e35;border-top:1px solid #293653;display:flex;justify-content:space-around;padding:10px 3px;z-index:10}
+nav button{background:transparent;color:#aebbd3;padding:8px 5px;font-size:12px;flex:1}
+nav button.active{color:#ffc857}
+.page{display:none}
+.page.active{display:block}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #293653;gap:10px}
+.item:last-child{border:0}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #405071;background:#0b1020;color:white;margin:8px 0 12px}
+.notice{font-size:12px;color:#9baac6;line-height:1.5}
+.green{color:#75e0a1}
+.yellow{color:#ffc857}
+footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top">
-<div class="avatar">👨🏻</div>
-<div class="balance">₿ <span id="balance">0.00000000</span></div>
+
+<header>
+ <div class="logo">₿ SatoshiNest</div>
+ <small>DEMO NETWORK</small>
 </header>
 
-<div class="stats">
-<div class="pill">❤️ 55</div>
-<div class="pill" style="color:#00c9ff">💎 0</div>
-</div>
+<main>
 
-<section class="world">
-<div class="side left">
-<button onclick="notice('Settings')">⚙️<small>Setting</small></button>
-<button onclick="notice('FAQs')">📋<small>FAQs</small></button>
-<button onclick="notice('Alerts')">📢<small>Alerts</small></button>
-<button onclick="notice('Rate Us')">⭐<small>Rate Us</small></button>
-</div>
-<div class="side right">
-<button onclick="notice('Daily Bonus')">📅<small>Daily</small></button>
-<button onclick="notice('Free Rewards')">👦<small>Free</small></button>
-<button onclick="notice('Starter Pack')">🎁<small>Starter</small></button>
-<button onclick="notice('Value Power')">💎<small>Value Power</small></button>
-</div>
-<div class="event">🌲 SATOSHI NEST 🌲<small>MINING ADVENTURE</small></div>
-<div class="crystal">💎</div>
-<div class="miners">
-<span>👨🏻‍🌾</span><span>👨🏼‍🌾</span><span>👨🏻‍🌾</span><span>👨🏽‍🌾</span><span>👨🏻‍🌾</span>
-</div>
+<!-- DASHBOARD -->
+<section id="home" class="page active">
+ <div class="card balance">
+  <small>YOUR DEMO BALANCE</small>
+  <h1 id="balance">0.00000000</h1>
+  <small>Demo Coins · Not real Bitcoin</small>
+ </div>
+
+ <div class="stats">
+  <div class="stat">Mining Status<b id="status">Inactive</b></div>
+  <div class="stat">Farmers<b id="farmerCount">1</b></div>
+  <div class="stat">Total Claimed<b id="claimedTotal">0.00000000</b></div>
+  <div class="stat">Boost<b id="boostStatus">Inactive</b></div>
+ </div>
+
+ <div class="card" style="margin-top:15px;text-align:center">
+  <h2>⛏️ Mining Center</h2>
+  <div class="timer" id="timer">24:00:00</div>
+  <div class="progress"><div id="progress"></div></div>
+  <p class="notice" id="miningMessage">Start your demo mining session.</p>
+  <div class="actions">
+   <button id="startBtn" onclick="startMining()">START MINING</button>
+   <button id="claimBtn" class="secondary" onclick="claimReward()" disabled>CLAIM REWARD</button>
+  </div>
+  <p class="notice">A completed 24-hour session gives 0.00024000 demo coins.</p>
+ </div>
+
+ <div class="card">
+  <h2>⚡ Quick Boost</h2>
+  <p>Activate a temporary 2x demo boost.</p>
+  <div class="actions">
+   <button onclick="activateBoost()" id="boostBtn">ACTIVATE BOOST</button>
+  </div>
+  <p class="notice" id="boostMessage">Boost duration: 60 seconds.</p>
+ </div>
 </section>
 
-<div class="total">🔶 Total: <span id="power">300</span> Gh/s</div>
-
-<div class="mining-box">
-<h2>⛏️ SATOSHINEST MINING</h2>
-<div id="timer">24:00:00</div>
-<div class="progress-bg">
-<div id="mining-progress"></div>
-</div>
-<p id="mining-status">Mining Not Started</p>
-
-<div class="actions">
-<button id="startBtn" onclick="startMining()">▶ START MINING</button>
-<button id="stopBtn" onclick="stopMining()">■ STOP</button>
-</div>
-
-<button id="boostBtn" onclick="activateBoost()">⚡ 2X BOOST</button>
-<br>
-<button id="claimBtn" onclick="claimReward()">🎁 CLAIM REWARD</button>
-<p id="boost-status">Boost: Inactive</p>
-<p style="font-size:11px;color:#a9c3d6">Demo coins only. No real Bitcoin payout.</p>
-</div>
-
-<section class="cards" id="cards">
-<button class="recruit" onclick="recruit()">＋<br><small>Recruit</small></button>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏼‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
-<div class="farmer"><strong>Farmer</strong><span class="level">2</span><span class="person">👨🏽‍🌾</span><div class="timer">⏱ Active Miner</div><div class="power">🔶 50 Gh/s</div></div>
+<!-- MINING -->
+<section id="mining" class="page">
+ <div class="card">
+  <h2>⛏️ Mining Details</h2>
+  <div class="item"><span>Session length</span><b>24 Hours</b></div>
+  <div class="item"><span>Demo reward</span><b class="yellow">0.00024000</b></div>
+  <div class="item"><span>Mining status</span><b id="miningStatus2">Inactive</b></div>
+  <div class="item"><span>Boost multiplier</span><b id="multiplier">1x</b></div>
+  <div class="timer" id="timer2">24:00:00</div>
+  <div class="progress"><div id="progress2"></div></div>
+  <br>
+  <div class="actions">
+   <button onclick="startMining()" id="startBtn2">START MINING</button>
+   <button class="secondary" onclick="claimReward()" id="claimBtn2" disabled>CLAIM</button>
+  </div>
+ </div>
 </section>
 
-<nav class="bottom">
-<button onclick="notice('Shop')"><span>🏪</span>SHOP</button>
-<button onclick="recruit()"><span>👥</span>RECRUIT</button>
-<button class="withdraw" onclick="notice('Withdrawal will be configured later')"><span>👛</span>WITHDRAW</button>
-<button onclick="notice('Tasks')"><span>📋</span>TASK</button>
-<button onclick="notice('VIP')"><span>👑</span>VIP 0</button>
+<!-- DAILY REWARD -->
+<section id="daily" class="page">
+ <div class="card">
+  <h2>🎁 Daily Demo Reward</h2>
+  <h3 class="yellow">0.00001000</h3>
+  <p class="notice">Collect one demo reward every 24 hours.</p>
+  <button id="dailyBtn" onclick="claimDaily()">CLAIM DAILY REWARD</button>
+  <p id="dailyMessage" class="notice"></p>
+ </div>
+</section>
+
+<!-- FARMERS -->
+<section id="farmers" class="page">
+ <div class="card">
+  <h2>🌱 Your Farmers</h2>
+  <p class="notice">Add demo farmers to your virtual farm. This does not create real users or earnings.</p>
+  <div class="stats">
+   <div class="stat">Farmers<b id="farmerCount2">1</b></div>
+   <div class="stat">Maximum<b>15</b></div>
+  </div>
+  <br>
+  <button onclick="recruit()" id="recruitBtn">ADD FARMER</button>
+  <div id="farmerList"></div>
+ </div>
+</section>
+
+<!-- REFERRAL -->
+<section id="referral" class="page">
+ <div class="card">
+  <h2>👥 Referral Center</h2>
+  <p class="notice">Your demo invitation code:</p>
+  <h2 class="yellow" id="refCode">SATOSHI-2026</h2>
+  <button onclick="copyCode()">COPY CODE</button>
+  <p class="notice">This is a demo invitation code. No referral payments or real rewards are provided.</p>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <div class="card">
+  <h2>📜 Activity History</h2>
+  <div id="historyList"></div>
+  <br>
+  <button class="secondary" onclick="clearHistory()">CLEAR HISTORY</button>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="card">
+  <h2>👤 Profile</h2>
+  <p class="notice">Your display name</p>
+  <input id="username" maxlength="24" placeholder="Enter your name">
+  <button onclick="saveProfile()">SAVE PROFILE</button>
+  <p id="profileMessage" class="green"></p>
+ </div>
+ <div class="card">
+  <h2>⚙️ Settings</h2>
+  <div class="item"><span>App</span><b>SatoshiNest</b></div>
+  <div class="item"><span>Version</span><b>1.0 Demo</b></div>
+  <button class="danger" onclick="resetApp()">RESET DEMO DATA</button>
+  <p class="notice">Reset permanently clears this browser's locally stored demo progress.</p>
+ </div>
+</section>
+
+<footer>
+ SatoshiNest · Demo application only<br>
+ No real Bitcoin mining, cash balance or payouts.
+</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+ <button onclick="showPage('mining',this)">⛏️<br>Mining</button>
+ <button onclick="showPage('daily',this)">🎁<br>Daily</button>
+ <button onclick="showPage('farmers',this)">🌱<br>Farm</button>
+ <button onclick="showPage('profile',this)">👤<br>Profile</button>
 </nav>
-</div>
 
 <script>
 const DAY = 24 * 60 * 60 * 1000;
-const KEY = "satoshinest_mining_state";
-const BAL = "satoshinest_demo_balance";
-const COMPLETED = "satoshinest_completed";
-const CLAIMED = "satoshinest_claimed";
+const REWARD = 0.00024000;
+const DAILY_REWARD = 0.00001000;
 
-let count = 6;
-let coins = Number(localStorage.getItem(BAL)) || 0;
-let mining = null;
+const get = (key, fallback) => {
+ try {
+  const value = localStorage.getItem(key);
+  return value === null ? fallback : JSON.parse(value);
+ } catch(e) { return fallback; }
+};
+const put = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
-try {
- mining = JSON.parse(localStorage.getItem(KEY) || "null");
-} catch(e) {
- mining = null;
+let data = get("sn_complete_data", {
+ balance:0,
+ claimed:0,
+ miningEnd:0,
+ miningStart:0,
+ completed:false,
+ claimedCycle:false,
+ farmers:1,
+ boostEnd:0,
+ dailyTime:0,
+ history:[],
+ username:"Miner"
+});
+
+function save(){ put("sn_complete_data",data); }
+
+function addHistory(message){
+ data.history.unshift({
+  message:message,
+  time:new Date().toLocaleString()
+ });
+ data.history=data.history.slice(0,30);
+ save();
+ renderHistory();
 }
 
-let boostMultiplier = 1;
-let boostTime = 0;
-
-function notice(name){
- alert(name + " section will be configured later.");
-}
-
-function saveMining(){
- localStorage.setItem(KEY, JSON.stringify(mining));
-}
+function formatCoins(n){return Number(n).toFixed(8);}
 
 function updateBalance(){
- document.getElementById("balance").textContent = coins.toFixed(8);
- localStorage.setItem(BAL, String(coins));
+ document.getElementById("balance").textContent=formatCoins(data.balance);
+ document.getElementById("claimedTotal").textContent=formatCoins(data.claimed);
 }
 
 function startMining(){
- if(mining && mining.end > Date.now()){
+ updateTimer();
+ if(data.miningEnd>Date.now()){
   alert("Mining is already active!");
   return;
  }
-
- if(localStorage.getItem(COMPLETED) === "yes" &&
-    localStorage.getItem(CLAIMED) !== "yes"){
-  alert("Please claim your completed demo reward first!");
+ if(data.completed && !data.claimedCycle){
+  alert("Claim your completed reward first!");
   return;
  }
-
- localStorage.setItem(COMPLETED,"no");
- localStorage.setItem(CLAIMED,"no");
-
- mining = {end: Date.now() + DAY};
- saveMining();
+ data.miningStart=Date.now();
+ data.miningEnd=Date.now()+DAY;
+ data.completed=false;
+ data.claimedCycle=false;
+ save();
+ addHistory("Mining session started");
  updateTimer();
- alert("24 Hour Demo Mining Started!");
-}
-
-function stopMining(){
- if(!mining) return;
-
- mining = null;
- saveMining();
- localStorage.setItem(COMPLETED,"no");
- updateTimer();
- alert("Mining stopped. No completion reward was earned.");
-}
-
-function updateTimer(){
- const timer = document.getElementById("timer");
- const status = document.getElementById("mining-status");
- const start = document.getElementById("startBtn");
- const claim = document.getElementById("claimBtn");
-
- if(mining && mining.end <= Date.now()){
-  mining = null;
-  saveMining();
-  localStorage.setItem(COMPLETED,"yes");
- }
-
- const completed = localStorage.getItem(COMPLETED) === "yes";
- const claimed = localStorage.getItem(CLAIMED) === "yes";
-
- if(mining){
-  const remaining = Math.max(0, mining.end - Date.now());
-  const h = Math.floor(remaining / 3600000);
-  const m = Math.floor((remaining % 3600000) / 60000);
-  const s = Math.floor((remaining % 60000) / 1000);
-
-  timer.textContent = [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
-  status.textContent = "⛏️ Mining Active";
-  document.getElementById("mining-progress").style.width =
-   Math.min(100, Math.max(0, (1 - remaining / DAY) * 100)) + "%";
- } else if(completed && !claimed){
-  timer.textContent = "00:00:00";
-  status.textContent = "Mining Complete! Claim your demo reward.";
-  document.getElementById("mining-progress").style.width = "100%";
- } else if(claimed){
-  timer.textContent = "00:00:00";
-  status.textContent = "Reward Claimed! Start a new cycle.";
-  document.getElementById("mining-progress").style.width = "100%";
- } else {
-  timer.textContent = "24:00:00";
-  status.textContent = "Mining Not Started";
-  document.getElementById("mining-progress").style.width = "0%";
- }
-
- claim.style.display = completed && !claimed ? "inline-block" : "none";
- start.disabled = !!mining || (completed && !claimed);
- start.style.opacity = start.disabled ? ".5" : "1";
 }
 
 function claimReward(){
- if(localStorage.getItem(COMPLETED) !== "yes"){
-  alert("Mining complete hone ke baad claim karein!");
-  return;
- }
-
- if(localStorage.getItem(CLAIMED) === "yes"){
-  alert("Reward already claimed!");
-  return;
- }
-
- const reward = 0.00024000;
- coins += reward;
- updateBalance();
-
- localStorage.setItem(CLAIMED,"yes");
  updateTimer();
-
- alert("Demo Reward added: " + reward);
+ if(!data.completed || data.claimedCycle){
+  alert("Your mining session is not completed yet.");
+  return;
+ }
+ data.balance+=REWARD;
+ data.claimed+=REWARD;
+ data.claimedCycle=true;
+ save();
+ addHistory("Mining reward claimed: "+formatCoins(REWARD));
+ updateTimer();
+ updateBalance();
+ alert("Demo reward added to your balance!");
 }
 
 function activateBoost(){
- if(boostTime > 0){
-  alert("Boost already active!");
+ if(data.boostEnd>Date.now()){
+  alert("Boost is already active!");
   return;
  }
+ data.boostEnd=Date.now()+60000;
+ save();
+ addHistory("2x demo boost activated");
+ updateTimer();
+}
 
- boostMultiplier = 2;
- boostTime = 60;
- document.getElementById("boost-status").textContent = "⚡ 2X Boost Active: 60s";
-
- const interval = setInterval(()=>{
-  boostTime--;
-  document.getElementById("boost-status").textContent =
-   "⚡ 2X Boost Active: " + boostTime + "s";
-
-  if(boostTime <= 0){
-   boostMultiplier = 1;
-   clearInterval(interval);
-   document.getElementById("boost-status").textContent = "Boost: Inactive";
-  }
- },1000);
+function claimDaily(){
+ const now=Date.now();
+ if(data.dailyTime && now-data.dailyTime<DAY){
+  alert("Daily reward is not ready yet!");
+  return;
+ }
+ data.dailyTime=now;
+ data.balance+=DAILY_REWARD;
+ data.claimed+=DAILY_REWARD;
+ save();
+ addHistory("Daily demo reward claimed");
+ updateBalance();
+ updateTimer();
+ alert("Daily demo reward collected!");
 }
 
 function recruit(){
- if(count >= 15){
-  alert("Demo limit reached!");
+ if(data.farmers>=15){
+  alert("Maximum farmers reached!");
   return;
  }
-
- count++;
- const card = document.createElement("div");
- card.className = "farmer";
- card.innerHTML = '<strong>Farmer</strong><span class="level">1</span><span class="person">👨🏻‍🌾</span><div class="timer">⏱ Demo Miner</div><div class="power">🔶 50 Gh/s</div>';
- document.getElementById("cards").appendChild(card);
- document.getElementById("power").textContent = count * 50;
+ data.farmers++;
+ save();
+ addHistory("A demo farmer was added");
+ renderFarmers();
+ updateTimer();
 }
 
-document.getElementById("power").textContent = count * 50;
-updateBalance();
-updateTimer();
-
-setInterval(()=>{
- updateTimer();
-
- if(mining && mining.end > Date.now()){
-  coins += count * 0.00000001 * boostMultiplier;
-  updateBalance();
+function renderFarmers(){
+ document.getElementById("farmerCount").textContent=data.farmers;
+ document.getElementById("farmerCount2").textContent=data.farmers;
+ document.getElementById("recruitBtn").disabled=data.farmers>=15;
+ let html="";
+ for(let i=1;i<=data.farmers;i++){
+  html+='<div class="item"><span>🌱 Farmer '+i+'</span><b class="green">Active</b></div>';
  }
-},1000);
+ document.getElementById("farmerList").innerHTML=html;
+}
+
+function renderHistory(){
+ const el=document.getElementById("historyList");
+ if(!data.history.length){
+  el.innerHTML='<p class="notice">No activity yet.</p>';
+  return;
+ }
+ el.innerHTML=data.history.map(x=>
+  '<div class="item"><span>'+escapeHTML(x.message)+'<br><small>'+escapeHTML(x.time)+'</small></span></div>'
+ ).join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function clearHistory(){
+ if(!confirm("Clear activity history?"))return;
+ data.history=[];
+ save();
+ renderHistory();
+}
+
+function saveProfile(){
+ const name=document.getElementById("username").value.trim();
+ if(!name){alert("Enter a name first.");return;}
+ data.username=name.slice(0,24);
+ save();
+ document.getElementById("profileMessage").textContent="Profile saved!";
+}
+
+function copyCode(){
+ const code=document.getElementById("refCode").textContent;
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(code).then(()=>alert("Code copied!")).catch(()=>alert("Copy not available in this browser."));
+ }else{
+  alert("Your code: "+code);
+ }
+}
+
+function resetApp(){
+ if(!confirm("Are you sure? All demo progress will be erased."))return;
+ localStorage.removeItem("sn_complete_data");
+ location.reload();
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function updateTimer(){
+ const now=Date.now();
+ let remaining=DAY;
+ let percent=0;
+ let status="Inactive";
+ let timer="24:00:00";
+ let completed=false;
+
+ if(data.miningEnd>0 && now>=data.miningEnd && !data.completed){
+  data.miningEnd=0;
+  data.completed=true;
+  save();
+  addHistory("Mining session completed");
+ }
+
+ if(data.miningEnd>now){
+  remaining=data.miningEnd-now;
+  percent=Math.min(100,((now-data.miningStart)/DAY)*100);
+  status="Mining";
+  timer=clock(remaining);
+ }else if(data.completed && !data.claimedCycle){
+  remaining=0;
+  percent=100;
+  status="Completed";
+  timer="00:00:00";
+  completed=true;
+ }else if(data.claimedCycle){
+  remaining=0;
+  percent=100;
+  status="Reward Claimed";
+  timer="00:00:00";
+ }else{
+  status="Inactive";
+ }
+
+ const boostActive=data.boostEnd>now;
+ const boostRemaining=Math.max(0,data.boostEnd-now);
+
+ document.getElementById("timer").textContent=timer;
+ document.getElementById("timer2").textContent=timer;
+ document.getElementById("progress").style.width=percent+"%";
+ document.getElementById("progress2").style.width=percent+"%";
+ document.getElementById("status").textContent=status;
+ document.getElementById("miningStatus2").textContent=status;
+ document.getElementById("startBtn").disabled=status==="Mining" || completed;
+ document.getElementById("startBtn2").disabled=status==="Mining" || completed;
+ document.getElementById("claimBtn").disabled=!completed;
+ document.getElementById("claimBtn2").disabled=!completed;
+ document.getElementById("miningMessage").textContent=
+  status==="Mining"?"Mining session is running.":
+  completed?"Your reward is ready to claim!":
+  data.claimedCycle?"Reward claimed. Start a new session when ready.":
+  "Start a new 24-hour demo mining session.";
+ document.getElementById("boostStatus").textContent=boostActive?"2x Active":"Inactive";
+ document.getElementById("multiplier").textContent=boostActive?"2x":"1x";
+ document.getElementById("boostBtn").disabled=boostActive;
+ document.getElementById("boostMessage").textContent=boostActive?
+  "Boost active: "+Math.ceil(boostRemaining/1000)+" seconds left.":
+  "Boost duration: 60 seconds.";
+ document.getElementById("dailyBtn").disabled=!!(data.dailyTime && now-data.dailyTime<DAY);
+ document.getElementById("dailyMessage").textContent=
+  data.dailyTime && now-data.dailyTime<DAY?
+  "Next daily reward in "+clock(DAY-(now-data.dailyTime)):
+  "Your daily demo reward is ready!";
+ updateBalance();
+}
+
+function clock(ms){
+ let s=Math.max(0,Math.floor(ms/1000));
+ let h=Math.floor(s/3600);
+ let m=Math.floor((s%3600)/60);
+ let sec=s%60;
+ return [h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
+}
+
+document.getElementById("username").value=data.username;
+renderFarmers();
+renderHistory();
+updateTimer();
+setInterval(updateTimer,1000);
 </script>
 </body>
 </html>
