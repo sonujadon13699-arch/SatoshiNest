@@ -1,0 +1,6 @@
+{
+  "appId": "com.satoshinest.app",
+  "appName": "SatoshiNest",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
