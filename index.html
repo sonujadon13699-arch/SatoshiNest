@@ -510,4 +510,53 @@ function updateTimer(){
  }
 
  ["timer","timer2"].forEach(id=>document.getElementById(id).textContent=timer);
- ["progress","progress2"].forEach(id=>document.getElementById(id)
+ 
+["progress","progress2"].forEach(id=>{
+  document.getElementById(id).style.width=percent+"%";
+});
+
+["status","miningStatus2"].forEach(id=>{
+  document.getElementById(id).textContent=status;
+});
+
+["startBtn","startBtn2"].forEach(id=>{
+  document.getElementById(id).disabled =
+    data.miningEnd>Date.now() ||
+    (data.completed&&!data.claimedCycle);
+});
+
+["claimBtn","claimBtn2"].forEach(id=>{
+  document.getElementById(id).disabled=!completed;
+});
+
+updateBalance();
+
+const dailyReady =
+  !data.dailyTime || now-data.dailyTime>=DAY;
+
+document.getElementById("dailyBtn").disabled=!dailyReady;
+document.getElementById("dailyBtn").textContent =
+  dailyReady ? "CLAIM DAILY REWARD" : "ALREADY CLAIMED";
+
+const boostActive=data.boostEnd>now;
+document.getElementById("boostStatus").textContent =
+  boostActive ? "Active" : "Inactive";
+
+document.getElementById("boostBtn").disabled=boostActive;
+}
+
+(async function(){
+  const {data:{session},error}=await sb.auth.getSession();
+
+  if(error){
+    msg("Connection error: "+error.message);
+    return;
+  }
+
+  if(session){
+    await loadAccount(session.user);
+  }
+})();
+</script>
+</body>
+</html>
