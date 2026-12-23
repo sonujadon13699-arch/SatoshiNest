@@ -42,8 +42,6 @@ input{width:100%;padding:13px;border-radius:9px;border:1px solid #405071;backgro
 .green{color:#75e0a1}
 .yellow{color:#ffc857}
 footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
-
-/* AD MODAL */
 .modal{display:none;position:fixed;inset:0;background:#050916ed;z-index:50;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .adbox{width:100%;max-width:400px;background:#17233c;border:1px solid #405071;border-radius:18px;padding:22px;text-align:center}
@@ -54,28 +52,23 @@ footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">₿ SatoshiNest</div>
  <small>DEMO NETWORK</small>
 </header>
-
 <main>
-
 <section id="home" class="page active">
  <div class="card balance">
   <small>YOUR DEMO BALANCE</small>
   <h1 id="balance">0.00000000</h1>
   <small>Demo Coins · Not real Bitcoin</small>
  </div>
-
  <div class="stats">
   <div class="stat">Mining Status<b id="status">Inactive</b></div>
   <div class="stat">Farmers<b id="farmerCount">1</b></div>
   <div class="stat">Total Claimed<b id="claimedTotal">0.00000000</b></div>
   <div class="stat">Boost<b id="boostStatus">Inactive</b></div>
  </div>
-
  <div class="card" style="margin-top:15px;text-align:center">
   <h2>⛏️ Mining Center</h2>
   <div class="timer" id="timer">24:00:00</div>
@@ -87,11 +80,10 @@ footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
   </div>
   <p class="notice">Completed session reward: 0.00024000 demo coins.</p>
  </div>
-
  <div class="card">
   <h2>⚡ Quick Boost</h2>
-  <p>Activate a temporary 2x demo boost.</p>
-  <button onclick="activateBoost()" id="boostBtn">ACTIVATE BOOST</button>
+  <p>Watch a separate demo video to activate 60-second 2x boost.</p>
+  <button onclick="openAd('boost')" id="boostBtn">▶ WATCH VIDEO & ACTIVATE BOOST</button>
   <p class="notice" id="boostMessage">Boost duration: 60 seconds.</p>
  </div>
 </section>
@@ -125,14 +117,14 @@ footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
 <section id="farmers" class="page">
  <div class="card">
   <h2>🌱 Your Farmers</h2>
-  <p class="notice">Watch the demo ad to add one farmer.</p>
+  <p class="notice">Watch a separate demo video to add one farmer.</p>
   <div class="stats">
    <div class="stat">Farmers<b id="farmerCount2">1</b></div>
    <div class="stat">Maximum<b>15</b></div>
   </div>
   <br>
-  <button onclick="openAd()" id="watchAdBtn">▶ WATCH VIDEO AD</button>
-  <p id="adStatus" class="notice">Complete the demo ad to add a farmer.</p>
+  <button onclick="openAd('farmer')" id="watchAdBtn">▶ WATCH VIDEO & ADD FARMER</button>
+  <p id="adStatus" class="notice">Complete the demo video to add a farmer.</p>
   <div id="farmerList"></div>
  </div>
 </section>
@@ -167,16 +159,12 @@ footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
  <div class="card">
   <h2>⚙️ Settings</h2>
   <div class="item"><span>App</span><b>SatoshiNest</b></div>
-  <div class="item"><span>Version</span><b>2.0 Demo</b></div>
+  <div class="item"><span>Version</span><b>3.0 Demo</b></div>
   <button class="danger" onclick="resetApp()">RESET DEMO DATA</button>
   <p class="notice">Reset clears saved demo progress from this browser.</p>
  </div>
 </section>
-
-<footer>
- SatoshiNest · Demo application only<br>
- No real Bitcoin mining, cash balance or payouts.
-</footer>
+<footer>SatoshiNest · Demo application only<br>No real Bitcoin mining, cash balance or payouts.</footer>
 </main>
 
 <nav>
@@ -185,15 +173,16 @@ footer{text-align:center;color:#74829d;font-size:11px;padding:20px}
  <button onclick="showPage('daily',this)">🎁<br>Daily</button>
  <button onclick="showPage('farmers',this)">🌱<br>Farm</button>
  <button onclick="showPage('profile',this)">👤<br>Profile</button>
+ <button onclick="showPage('referral',this)">👥<br>Referral</button>
+ <button onclick="showPage('history',this)">📜<br>History</button>
 </nav>
 
-<!-- DEMO AD WINDOW -->
 <div class="modal" id="adModal">
  <div class="adbox">
   <h2>▶ Sponsored Demo</h2>
   <div class="advisual">📺</div>
-  <h3>Welcome to SatoshiNest</h3>
-  <p class="notice">This is a simulated advertisement for testing. No real ad is being served.</p>
+  <h3 id="adHeading">SatoshiNest Demo Video</h3>
+  <p class="notice">This is a simulated video for testing. No real advertisement is being shown.</p>
   <div class="adprogress"><div id="adProgress"></div></div>
   <div class="adtimer" id="adTimer">15</div>
   <button id="finishAdBtn" disabled onclick="finishAd()">PLEASE WAIT...</button>
@@ -211,149 +200,110 @@ const AD_SECONDS=15;
 function loadData(){
  try{
   const d=JSON.parse(localStorage.getItem("sn_complete_data"));
-  if(d && typeof d==="object")return d;
+  if(d&&typeof d==="object")return d;
  }catch(e){}
- return {
-  balance:0,claimed:0,miningEnd:0,miningStart:0,
-  completed:false,claimedCycle:false,farmers:1,
-  boostEnd:0,dailyTime:0,history:[],username:"Miner"
- };
+ return {balance:0,claimed:0,miningEnd:0,miningStart:0,completed:false,claimedCycle:false,farmers:1,boostEnd:0,dailyTime:0,history:[],username:"Miner"};
 }
-
 let data=loadData();
 let adInterval=null;
 let adRemaining=0;
+let adType=null;
 
-function save(){
- localStorage.setItem("sn_complete_data",JSON.stringify(data));
-}
-function fmt(n){return Number(n||0).toFixed(8);}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+function save(){localStorage.setItem("sn_complete_data",JSON.stringify(data))}
+function fmt(n){return Number(n||0).toFixed(8)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 function addHistory(message){
  data.history.unshift({message,time:new Date().toLocaleString()});
  data.history=data.history.slice(0,30);
- save();
- renderHistory();
+ save();renderHistory();
 }
 function updateBalance(){
  document.getElementById("balance").textContent=fmt(data.balance);
  document.getElementById("claimedTotal").textContent=fmt(data.claimed);
 }
-
 function startMining(){
  updateTimer();
- if(data.miningEnd>Date.now()){
-  alert("Mining is already active!");return;
- }
- if(data.completed&&!data.claimedCycle){
-  alert("Claim your completed reward first!");return;
- }
- data.miningStart=Date.now();
- data.miningEnd=Date.now()+DAY;
- data.completed=false;
- data.claimedCycle=false;
- save();
- addHistory("Mining session started");
- updateTimer();
+ if(data.miningEnd>Date.now()){alert("Mining is already active!");return}
+ if(data.completed&&!data.claimedCycle){alert("Claim your completed reward first!");return}
+ data.miningStart=Date.now();data.miningEnd=Date.now()+DAY;
+ data.completed=false;data.claimedCycle=false;
+ save();addHistory("Mining session started");updateTimer();
 }
 function claimReward(){
  updateTimer();
- if(!data.completed||data.claimedCycle){
-  alert("Mining session is not completed yet.");return;
- }
- data.balance+=REWARD;
- data.claimed+=REWARD;
- data.claimedCycle=true;
- save();
- addHistory("Mining reward claimed: "+fmt(REWARD));
- updateTimer();
- updateBalance();
- alert("Demo reward added!");
-}
-function activateBoost(){
- if(data.boostEnd>Date.now()){
-  alert("Boost is already active!");return;
- }
- data.boostEnd=Date.now()+60000;
- save();
- addHistory("2x demo boost activated");
- updateTimer();
+ if(!data.completed||data.claimedCycle){alert("Mining session is not completed yet.");return}
+ data.balance+=REWARD;data.claimed+=REWARD;data.claimedCycle=true;
+ save();addHistory("Mining reward claimed: "+fmt(REWARD));
+ updateTimer();updateBalance();alert("Demo reward added!");
 }
 function claimDaily(){
  const now=Date.now();
- if(data.dailyTime&&now-data.dailyTime<DAY){
-  alert("Daily reward is not ready yet!");return;
- }
- data.dailyTime=now;
- data.balance+=DAILY_REWARD;
- data.claimed+=DAILY_REWARD;
- save();
- addHistory("Daily demo reward claimed");
- updateBalance();
- updateTimer();
+ if(data.dailyTime&&now-data.dailyTime<DAY){alert("Daily reward is not ready yet!");return}
+ data.dailyTime=now;data.balance+=DAILY_REWARD;data.claimed+=DAILY_REWARD;
+ save();addHistory("Daily demo reward claimed");updateBalance();updateTimer();
  alert("Daily demo reward collected!");
 }
 
-/* FARMER AD SYSTEM */
-function openAd(){
- if(data.farmers>=15){
-  alert("Maximum farmers reached!");return;
- }
+/* SEPARATE DEMO REWARDED FLOWS */
+function openAd(type){
  if(adInterval)return;
+ if(type==="farmer"&&data.farmers>=15){alert("Maximum farmers reached!");return}
+ if(type==="boost"&&data.boostEnd>Date.now()){alert("Boost is already active!");return}
+ adType=type;
  adRemaining=AD_SECONDS;
  document.getElementById("adModal").classList.add("show");
  document.getElementById("finishAdBtn").disabled=true;
  document.getElementById("finishAdBtn").textContent="PLEASE WAIT...";
  document.getElementById("adTimer").textContent=adRemaining;
  document.getElementById("adProgress").style.width="0%";
- document.getElementById("adStatus").textContent="Demo ad is in progress...";
+ document.getElementById("adHeading").textContent=
+  type==="farmer"?"Watch video to add one Farmer":"Watch video to activate 2x Boost";
+ document.getElementById("adStatus").textContent=
+  type==="farmer"?"Demo video in progress...":"Boost demo video in progress...";
  adInterval=setInterval(()=>{
   adRemaining--;
   document.getElementById("adTimer").textContent=adRemaining;
-  document.getElementById("adProgress").style.width=
-   ((AD_SECONDS-adRemaining)/AD_SECONDS*100)+"%";
+  document.getElementById("adProgress").style.width=((AD_SECONDS-adRemaining)/AD_SECONDS*100)+"%";
   if(adRemaining<=0){
-   clearInterval(adInterval);
-   adInterval=null;
+   clearInterval(adInterval);adInterval=null;
    document.getElementById("finishAdBtn").disabled=false;
-   document.getElementById("finishAdBtn").textContent="ADD FARMER";
-   document.getElementById("adStatus").textContent="Demo ad completed. Press ADD FARMER.";
+   document.getElementById("finishAdBtn").textContent="CLAIM DEMO REWARD";
   }
  },1000);
 }
 function closeAd(){
- if(adInterval){
-  clearInterval(adInterval);
-  adInterval=null;
- }
+ if(adInterval){clearInterval(adInterval);adInterval=null}
+ adType=null;
  document.getElementById("adModal").classList.remove("show");
- document.getElementById("adStatus").textContent="Demo ad closed. No farmer added.";
+ document.getElementById("adStatus").textContent="Video closed. No reward added.";
 }
 function finishAd(){
- if(adInterval||adRemaining>0)return;
- if(data.farmers>=15){
-  closeAd();
-  alert("Maximum farmers reached!");return;
+ if(adInterval||adRemaining>0||!adType)return;
+ const completedType=adType;
+ if(completedType==="farmer"){
+  if(data.farmers>=15){closeAd();alert("Maximum farmers reached!");return}
+  data.farmers++;
+  addHistory("Farmer added after demo video");
+  renderFarmers();
+  document.getElementById("adStatus").textContent="Success! One demo farmer added.";
+  alert("One demo farmer added!");
+ }else if(completedType==="boost"){
+  if(data.boostEnd>Date.now()){closeAd();alert("Boost is already active!");return}
+  data.boostEnd=Date.now()+60000;
+  addHistory("2x demo boost activated after video");
+  document.getElementById("boostMessage").textContent="Boost activated for 60 seconds!";
+  alert("2x demo boost activated!");
  }
- data.farmers++;
- save();
- addHistory("Farmer added after demo ad");
- renderFarmers();
- document.getElementById("adStatus").textContent="Success! One farmer added.";
+ adType=null;
  document.getElementById("adModal").classList.remove("show");
- alert("One demo farmer added successfully!");
+ updateTimer();
 }
-
 function renderFarmers(){
  document.getElementById("farmerCount").textContent=data.farmers;
  document.getElementById("farmerCount2").textContent=data.farmers;
  document.getElementById("watchAdBtn").disabled=data.farmers>=15;
- document.getElementById("watchAdBtn").textContent=
-  data.farmers>=15?"MAXIMUM FARMERS REACHED":"▶ WATCH VIDEO AD";
+ document.getElementById("watchAdBtn").textContent=data.farmers>=15?"MAXIMUM FARMERS REACHED":"▶ WATCH VIDEO & ADD FARMER";
  let html="";
  for(let i=1;i<=data.farmers;i++){
   html+='<div class="item"><span>🌱 Farmer '+i+'</span><b class="green">Active</b></div>';
@@ -362,38 +312,28 @@ function renderFarmers(){
 }
 function renderHistory(){
  const el=document.getElementById("historyList");
- if(!data.history.length){
-  el.innerHTML='<p class="notice">No activity yet.</p>';return;
- }
- el.innerHTML=data.history.map(x=>
-  '<div class="item"><span>'+escapeHTML(x.message)+
-  '<br><small>'+escapeHTML(x.time)+'</small></span></div>'
- ).join("");
+ if(!data.history.length){el.innerHTML='<p class="notice">No activity yet.</p>';return}
+ el.innerHTML=data.history.map(x=>'<div class="item"><span>'+escapeHTML(x.message)+'<br><small>'+escapeHTML(x.time)+'</small></span></div>').join("");
 }
 function clearHistory(){
  if(!confirm("Clear activity history?"))return;
- data.history=[];
- save();renderHistory();
+ data.history=[];save();renderHistory();
 }
 function saveProfile(){
  const name=document.getElementById("username").value.trim();
- if(!name){alert("Enter a name first.");return;}
- data.username=name.slice(0,24);
- save();
+ if(!name){alert("Enter a name first.");return}
+ data.username=name.slice(0,24);save();
  document.getElementById("profileMessage").textContent="Profile saved!";
 }
 function copyCode(){
  const code="SATOSHI-2026";
  if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(code)
-   .then(()=>alert("Code copied!"))
-   .catch(()=>alert("Copy not available. Code: "+code));
+  navigator.clipboard.writeText(code).then(()=>alert("Code copied!")).catch(()=>alert("Copy not available. Code: "+code));
  }else alert("Your code: "+code);
 }
 function resetApp(){
  if(!confirm("All demo progress will be erased. Continue?"))return;
- localStorage.removeItem("sn_complete_data");
- location.reload();
+ localStorage.removeItem("sn_complete_data");location.reload();
 }
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -401,29 +341,20 @@ function showPage(id,btn){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
 }
-
 function clock(ms){
  let s=Math.max(0,Math.floor(ms/1000));
- let h=Math.floor(s/3600);
- let m=Math.floor((s%3600)/60);
- let sec=s%60;
+ let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
  return [h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
 }
 function updateTimer(){
  const now=Date.now();
- let percent=0,status="Inactive",timer="24:00:00";
- let completed=false;
-
+ let percent=0,status="Inactive",timer="24:00:00",completed=false;
  if(data.miningEnd>0&&now>=data.miningEnd&&!data.completed){
-  data.miningEnd=0;
-  data.completed=true;
-  save();
-  addHistory("Mining session completed");
+  data.miningEnd=0;data.completed=true;save();addHistory("Mining session completed");
  }
  if(data.miningEnd>now){
   percent=Math.min(100,((now-data.miningStart)/DAY)*100);
-  status="Mining";
-  timer=clock(data.miningEnd-now);
+  status="Mining";timer=clock(data.miningEnd-now);
  }else if(data.completed&&!data.claimedCycle){
   percent=100;status="Completed";timer="00:00:00";completed=true;
  }else if(data.claimedCycle){
@@ -431,38 +362,22 @@ function updateTimer(){
  }
  const boostActive=data.boostEnd>now;
  const boostRemaining=Math.max(0,data.boostEnd-now);
-
  ["timer","timer2"].forEach(id=>document.getElementById(id).textContent=timer);
  ["progress","progress2"].forEach(id=>document.getElementById(id).style.width=percent+"%");
  document.getElementById("status").textContent=status;
  document.getElementById("miningStatus2").textContent=status;
  ["startBtn","startBtn2"].forEach(id=>document.getElementById(id).disabled=status==="Mining"||completed);
  ["claimBtn","claimBtn2"].forEach(id=>document.getElementById(id).disabled=!completed);
-
- document.getElementById("miningMessage").textContent=
-  status==="Mining"?"Mining session is running.":
-  completed?"Your reward is ready to claim!":
-  data.claimedCycle?"Reward claimed. Start a new session when ready.":
-  "Start a new 24-hour demo mining session.";
-
+ document.getElementById("miningMessage").textContent=status==="Mining"?"Mining session is running.":completed?"Your reward is ready to claim!":data.claimedCycle?"Reward claimed. Start a new session when ready.":"Start a new 24-hour demo mining session.";
  document.getElementById("boostStatus").textContent=boostActive?"2x Active":"Inactive";
  document.getElementById("boostBtn").disabled=boostActive;
- document.getElementById("boostMessage").textContent=boostActive?
-  "Boost active: "+Math.ceil(boostRemaining/1000)+" seconds left.":
-  "Boost duration: 60 seconds.";
-
+ document.getElementById("boostMessage").textContent=boostActive?"Boost active: "+Math.ceil(boostRemaining/1000)+" seconds left.":"Watch a separate demo video to activate 60-second boost.";
  document.getElementById("dailyBtn").disabled=!!(data.dailyTime&&now-data.dailyTime<DAY);
- document.getElementById("dailyMessage").textContent=
-  data.dailyTime&&now-data.dailyTime<DAY?
-  "Next daily reward in "+clock(DAY-(now-data.dailyTime)):
-  "Your daily demo reward is ready!";
+ document.getElementById("dailyMessage").textContent=data.dailyTime&&now-data.dailyTime<DAY?"Next daily reward in "+clock(DAY-(now-data.dailyTime)):"Your daily demo reward is ready!";
  updateBalance();
 }
-
 document.getElementById("username").value=data.username||"Miner";
-renderFarmers();
-renderHistory();
-updateTimer();
+renderFarmers();renderHistory();updateTimer();
 setInterval(updateTimer,1000);
 </script>
 </body>
